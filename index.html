@@ -1,33 +1,198 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Website Pertamaku</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #222; text-align: center; }
-    header { background: #4f46e5; color: #fff; padding: 40px 20px; }
-    main { padding: 30px 20px; }
-    button { background: #4f46e5; color: #fff; border: 0; padding: 12px 24px;
-             border-radius: 8px; font-size: 16px; cursor: pointer; }
-    button:hover { background: #4338ca; }
-    #pesan { margin-top: 20px; font-size: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo Robahmin | Tugas Komputasi Awan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --langit: #dce9f3;
+    --kertas: #f7fafc;
+    --tinta: #0f2a43;
+    --tinta-pudar: #4a6179;
+    --biru: #1d4ed8;
+    --kuning: #f5c542;
+    --garis: #b7cbdc;
+    --display: "Fraunces", Georgia, serif;
+    --teks: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --langit: #0b1b2b;
+      --kertas: #11273b;
+      --tinta: #e6f0f8;
+      --tinta-pudar: #9db4c8;
+      --biru: #7aa2ff;
+      --kuning: #f5c542;
+      --garis: #26425c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--langit);
+    color: var(--tinta);
+    font-family: var(--teks);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .bungkus { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+  /* Hero */
+  header { padding: 72px 0 48px; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 9vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+  }
+  .subjudul { font-size: 1.2rem; color: var(--tinta-pudar); max-width: 34em; margin: 0; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 26px; padding: 6px 14px;
+    border: 1px solid var(--garis); border-radius: 999px;
+    background: var(--kertas); font-size: .92rem;
+  }
+  .status i { width: 9px; height: 9px; border-radius: 50%; background: #22a559; display: block; }
+
+  /* Seksi */
+  section { padding: 34px 0; border-top: 1px solid var(--garis); }
+  h2 { font-family: var(--display); font-size: 1.9rem; line-height: 1.2; margin: 0 0 14px; }
+  p { margin: 0 0 14px; max-width: 40em; }
+
+  /* Diagram tanggung jawab */
+  .pilih { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
+  .pilih button {
+    font: inherit; font-weight: 600; cursor: pointer;
+    padding: 9px 18px; border-radius: 8px;
+    border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta);
+    transition: background .15s, color .15s;
+  }
+  .pilih button[aria-pressed="true"] { background: var(--tinta); color: var(--langit); }
+  .pilih button:focus-visible, a:focus-visible { outline: 3px solid var(--biru); outline-offset: 2px; }
+
+  .tumpukan { border: 1.5px solid var(--tinta); border-radius: 10px; overflow: hidden; background: var(--kertas); }
+  .lapis {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 11px 16px; border-bottom: 1px solid var(--garis);
+    transition: background .25s;
+  }
+  .lapis:last-child { border-bottom: 0; }
+  .lapis .siapa { font-size: .88rem; font-weight: 600; white-space: nowrap; }
+  .lapis[data-pengelola="kamu"] { background: var(--kuning); color: #0f2a43; }
+  .lapis[data-pengelola="penyedia"] { color: var(--tinta-pudar); }
+  .penjelasan { margin-top: 14px; color: var(--tinta-pudar); min-height: 3.4em; }
+
+  /* Daftar */
+  dl { margin: 0; display: grid; gap: 16px; }
+  dt { font-weight: 600; }
+  dd { margin: 2px 0 0; color: var(--tinta-pudar); max-width: 40em; }
+  .dua { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .dua { grid-template-columns: 1fr 1fr; } }
+
+  footer { padding: 30px 0 56px; border-top: 1px solid var(--garis); color: var(--tinta-pudar); font-size: .95rem; }
+  a { color: var(--biru); }
+</style>
 </head>
 <body>
+<div class="bungkus">
+
   <header>
-    <h1>Halo, Saya [Nama Kamu]</h1>
-    <p>Website ini di-deploy menggunakan Vercel</p>
+    <h1>Halo, Robahmin</h1>
+    <p class="subjudul">Tugas mata kuliah Komputasi Awan: memahami cara kerja layanan cloud dan men-deploy website ke Vercel.</p>
+    <span class="status"><i></i> Website ini sudah online di Vercel</span>
   </header>
-  <main>
-    <button onclick="tampilkanPesan()">Klik Saya</button>
-    <p id="pesan"></p>
-  </main>
-  <script>
-    function tampilkanPesan() {
-      const jam = new Date().toLocaleTimeString('id-ID');
-      document.getElementById('pesan').textContent = 'Berhasil! Sekarang pukul ' + jam;
-    }
-  </script>
+
+  <section>
+    <h2>Apa itu komputasi awan?</h2>
+    <p>Komputasi awan (<em>cloud computing</em>) adalah layanan komputasi seperti server, penyimpanan, database, dan jaringan yang disewa lewat internet. Kita membayar sesuai pemakaian dan tidak perlu membeli atau merawat perangkat keras sendiri.</p>
+    <p>Website ini contohnya. File HTML-nya disimpan di GitHub, lalu Vercel menjalankannya di server mereka dan membagikannya lewat sebuah URL.</p>
+  </section>
+
+  <section>
+    <h2>Siapa yang mengelola apa?</h2>
+    <p>Perbedaan utama tiga model layanan cloud ada pada bagian mana yang harus kita kelola sendiri. Pilih model di bawah, lapisan berwarna kuning adalah tanggung jawab pengguna.</p>
+
+    <div class="pilih" role="group" aria-label="Pilih model layanan">
+      <button type="button" data-model="onprem" aria-pressed="false">On-premise</button>
+      <button type="button" data-model="iaas" aria-pressed="false">IaaS</button>
+      <button type="button" data-model="paas" aria-pressed="true">PaaS</button>
+      <button type="button" data-model="saas" aria-pressed="false">SaaS</button>
+    </div>
+
+    <div class="tumpukan" id="tumpukan" aria-live="polite"></div>
+    <p class="penjelasan" id="penjelasan"></p>
+  </section>
+
+  <section>
+    <h2>Model penyebaran</h2>
+    <dl>
+      <div><dt>Public cloud</dt><dd>Infrastruktur dimiliki penyedia dan dipakai bersama banyak pelanggan, misalnya AWS, Google Cloud, Microsoft Azure.</dd></div>
+      <div><dt>Private cloud</dt><dd>Infrastruktur khusus untuk satu organisasi, dengan kontrol dan keamanan lebih ketat.</dd></div>
+      <div><dt>Hybrid cloud</dt><dd>Gabungan public dan private cloud, data sensitif di private dan beban lain di public.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Karakteristik utama</h2>
+    <div class="dua">
+      <dl>
+        <div><dt>Layanan mandiri sesuai kebutuhan</dt><dd>Sumber daya bisa dipesan sendiri kapan saja tanpa menghubungi penyedia.</dd></div>
+        <div><dt>Akses lewat jaringan luas</dt><dd>Bisa diakses dari laptop, ponsel, atau perangkat lain melalui internet.</dd></div>
+        <div><dt>Sumber daya dipakai bersama</dt><dd>Satu infrastruktur melayani banyak pengguna sekaligus.</dd></div>
+      </dl>
+      <dl>
+        <div><dt>Elastis</dt><dd>Kapasitas bisa ditambah saat ramai dan dikurangi saat sepi.</dd></div>
+        <div><dt>Pemakaian terukur</dt><dd>Biaya dihitung dari pemakaian yang tercatat.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    Dibuat oleh Robahmin untuk tugas Komputasi Awan. Kode disimpan di GitHub dan di-deploy menggunakan Vercel.
+  </footer>
+</div>
+
+<script>
+  var lapisan = ["Aplikasi", "Data", "Runtime", "Middleware", "Sistem operasi", "Virtualisasi", "Server", "Penyimpanan dan jaringan"];
+  // jumlah lapisan dari atas yang dikelola pengguna
+  var model = {
+    onprem: { kamu: 8, teks: "Semua lapisan dikelola sendiri, dari perangkat keras sampai aplikasi. Kontrol penuh, tetapi biaya dan perawatannya paling besar." },
+    iaas:   { kamu: 5, teks: "Penyedia menyewakan server virtual, penyimpanan, dan jaringan. Pengguna mengatur sistem operasi sampai aplikasi. Contoh: Amazon EC2, Google Compute Engine." },
+    paas:   { kamu: 2, teks: "Penyedia menyiapkan platform siap pakai. Pengguna cukup mengurus aplikasi dan datanya. Contoh: Vercel, Google App Engine, Heroku." },
+    saas:   { kamu: 0, teks: "Aplikasi sudah jadi dan tinggal dipakai lewat browser. Contoh: Gmail, Google Docs, Microsoft 365." }
+  };
+  var kotak = document.getElementById("tumpukan");
+  var info = document.getElementById("penjelasan");
+  var tombol = document.querySelectorAll(".pilih button");
+
+  function tampilkan(kunci) {
+    var m = model[kunci];
+    kotak.innerHTML = "";
+    lapisan.forEach(function (nama, i) {
+      var dikelola = i < m.kamu ? "kamu" : "penyedia";
+      var baris = document.createElement("div");
+      baris.className = "lapis";
+      baris.setAttribute("data-pengelola", dikelola);
+      baris.innerHTML = "<span>" + nama + "</span><span class='siapa'>" + (dikelola === "kamu" ? "Dikelola pengguna" : "Dikelola penyedia") + "</span>";
+      kotak.appendChild(baris);
+    });
+    info.textContent = m.teks;
+    tombol.forEach(function (t) {
+      t.setAttribute("aria-pressed", t.getAttribute("data-model") === kunci ? "true" : "false");
+    });
+  }
+
+  tombol.forEach(function (t) {
+    t.addEventListener("click", function () { tampilkan(t.getAttribute("data-model")); });
+  });
+  tampilkan("paas");
+</script>
 </body>
 </html>
